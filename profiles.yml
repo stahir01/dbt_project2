@@ -1,0 +1,13 @@
+dbt:
+  target: prod
+  outputs:
+    prod:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: DBT_SERVICE
+      role: DEV_ROLE
+      warehouse: DEV_WH
+      database: TRANSFORMATION
+      schema: DEV_STAGING
+      threads: 2
+      private_key_path: /workspace/secrets/rsa_private_key.p8

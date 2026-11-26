@@ -1,0 +1,27 @@
+version: 2
+
+sources:
+  - name: commerce
+    database: RAW
+    schema: COMMERCE
+    tables: []
+
+  - name: billing
+    database: RAW
+    schema: BILLING
+    tables: []
+
+  - name: crm
+    database: RAW
+    schema: CRM
+    tables: []
+
+  - name: catalog
+    database: RAW
+    schema: CATALOG
+    tables: []
+
+  - name: fulfillment
+    database: RAW
+    schema: FULFILLMENT
+    tables: []

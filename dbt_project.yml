@@ -1,0 +1,36 @@
+name: dbt_pipeline
+config-version: 2
+profile: dbt
+
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - target
+  - dbt_packages
+
+models:
+  dbt_pipeline:
+    transformation:
+      +database: TRANSFORMATION
+      staging:
+        +schema: STAGING
+        +materialized: view
+      intermediate:
+        +schema: INTERMEDIATE
+        +materialized: table
+
+    mart:
+      +database: MART
+      +materialized: table
+      finance:
+        +schema: FINANCE
+      marketing:
+        +schema: MARKETING
+      operation:
+        +schema: OPERATION
