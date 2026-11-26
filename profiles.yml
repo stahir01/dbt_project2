@@ -5,7 +5,7 @@ dbt:
       type: snowflake
       account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
       user: DBT_SERVICE
-      role: DEV_ROLE
+      role: DBT_DEV
       warehouse: DEV_WH
       database: TRANSFORMATION
       schema: DEV_STAGING

@@ -1,0 +1,17 @@
+services:
+  dbt:
+    build: .
+    working_dir: /workspace
+    entrypoint: ["/bin/sh", "-c"]
+    env_file: .env
+    environment:
+      DBT_PROFILES_DIR: /workspace
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - .:/workspace
+    command:
+      - >-
+        dbt build --target dev &&
+        dbt docs generate --target dev &&
+        exec dbt docs serve --host 0.0.0.0 --port 8080 --no-browser
