@@ -1,7 +1,7 @@
 dbt:
-  target: prod
+  target: dev
   outputs:
-    prod:
+    dev:
       type: snowflake
       account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
       user: DBT_SERVICE
