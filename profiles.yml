@@ -4,10 +4,32 @@ dbt:
     dev:
       type: snowflake
       account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
-      user: DBT_SERVICE
-      role: DBT_DEV
-      warehouse: DEV_WH
-      database: TRANSFORMATION
-      schema: DEV_STAGING
-      threads: 2
-      private_key_path: /workspace/secrets/rsa_private_key.p8
+      user: "{{ env_var('SNOWFLAKE_DEV_USER')}}"
+      role: "{{env_var('SNOWFLAKE_DEV_ROLE')}}"
+      warehouse: "{{env_var('SNOWFLAKE_DEV_WAREHOUSE')}}"
+      database: "{{env_var('SNOWFLAKE_DEV_DATABASE')}}"
+      schema: "{{env_var('SNOWFLAKE_DEV_SCHEMA')}}"
+      threads: 4
+      private_key_path: "{{env_var('SNOWFLAKE_DEV_PRIVATE_KEY_PATH')}}"
+    
+    stg:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_STG_USER')}}"
+      role: "{{env_var('SNOWFLAKE_STG_ROLE')}}"
+      warehouse: "{{env_var('SNOWFLAKE_STG_WAREHOUSE')}}"
+      database: "{{env_var('SNOWFLAKE_STG_DATABASE')}}"
+      schema: "{{env_var('SNOWFLAKE_STG_SCHEMA')}}"
+      threads: 4
+      private_key_path: "{{env_var('SNOWFLAKE_STG_PRIVATE_KEY_PATH')}}"
+
+    prod:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_PRD_USER')}}"
+      role: "{{env_var('SNOWFLAKE_PRD_ROLE')}}"
+      warehouse: "{{env_var('SNOWFLAKE_PRD_WAREHOUSE')}}"
+      database: "{{env_var('SNOWFLAKE_PRD_DATABASE')}}"
+      schema: "{{env_var('SNOWFLAKE_PRD_SCHEMA')}}"
+      threads: 4
+      private_key_path: "{{env_var('SNOWFLAKE_PRD_PRIVATE_KEY_PATH')}}"

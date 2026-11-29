@@ -14,3 +14,4 @@ secrets/
 *.p8
 *.pem
 *.key
+sql_scripts.sql
