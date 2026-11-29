@@ -2,26 +2,33 @@ version: 2
 
 sources:
   - name: commerce
-    database: RAW
+    database: &raw_database >-
+      {{ {'dev': 'DEV_RAW', 'staging': 'STG_RAW', 'prod': 'PRD_RAW'}[target.name] }}
     schema: COMMERCE
     tables: []
 
   - name: billing
-    database: RAW
+    database: *raw_database
     schema: BILLING
-    tables: []
+    tables:
+      - name: IOWA_JSON_DATA
+        description: This table contains complete JSON data for Iowa billing records.
+        columns:
+          - name: JSON
+            description: The complete JSON file
+            data_type: variant
 
   - name: crm
-    database: RAW
+    database: *raw_database
     schema: CRM
     tables: []
 
   - name: catalog
-    database: RAW
+    database: *raw_database
     schema: CATALOG
     tables: []
 
   - name: fulfillment
-    database: RAW
+    database: *raw_database
     schema: FULFILLMENT
     tables: []

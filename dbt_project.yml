@@ -17,16 +17,33 @@ clean-targets:
 models:
   dbt_pipeline:
     transformation:
-      +database: TRANSFORMATION
+      +database: >- 
+       {%- if target.name == 'dev' -%}
+          DEV_TRANSFORMATION
+        {%- elif target.name == 'staging' -%}
+          STG_TRANSFORMATION
+        {%- elif target.name == 'prod' -%}
+          PRD_TRANSFORMATION
+        {%- else -%}
+          DEV_TRANSFORMATION
+        {%- endif -%}
       staging:
-        +schema: STAGING
         +materialized: view
       intermediate:
-        +schema: INTERMEDIATE
         +materialized: table
 
     mart:
-      +database: MART
+      +database: >-
+        {%- if target.name == 'dev' -%}
+          DEV_MART
+        {%- elif target.name == 'staging' -%}
+          STG_MART
+        {%- elif target.name == 'prod' -%}
+          PRD_MART
+        {%- else -%}
+          DEV_MART
+        {%- endif -%}
+
       +materialized: table
       finance:
         +schema: FINANCE

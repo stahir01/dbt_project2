@@ -1,0 +1,102 @@
+version: 2
+
+models:
+  - name: stg_iowa__liquor_sales
+    
+    description: >
+      Staged wholesale spirits purchases by licensed Iowa stores.
+      Each row represents one invoice-line observation from a source delivery.
+      Monetary amounts are in USD.
+    
+    columns:
+      - name: invoice_id
+        data_type: varchar
+        description: "Source identifier for the invoice-line record."
+
+      - name: ordered_on
+        data_type: date
+        description: "Date the store placed the order."
+
+      - name: store_no
+        data_type: varchar
+        description: "Source identifier for the purchasing store."
+
+      - name: store_name
+        data_type: varchar
+        description: "Name of the purchasing store as reported by the source."
+
+      - name: store_address
+        data_type: varchar
+        description: "Street address of the purchasing store."
+
+      - name: store_city
+        data_type: varchar
+        description: "City where the purchasing store is located."
+
+      - name: store_zip_code
+        data_type: varchar
+        description: "ZIP code of the purchasing store, stored as text to preserve leading zeros."
+
+      - name: county_fips_code
+        data_type: varchar
+        description: "FIPS code of the county where the purchasing store is located."
+
+      - name: county_name
+        data_type: varchar
+        description: "Name of the county where the purchasing store is located."
+
+      - name: category_code
+        data_type: varchar
+        description: "Source code for the liquor category assigned to the item."
+
+      - name: category_name
+        data_type: varchar
+        description: "Name of the liquor category assigned to the item."
+
+      - name: vendor_number
+        data_type: varchar
+        description: "Source vendor identifier, stored as text to preserve values such as 035."
+
+      - name: vendor_name
+        data_type: varchar
+        description: "Name of the vendor associated with the item."
+
+      - name: item_no
+        data_type: varchar
+        description: "Source identifier for the specific product item purchased."
+
+      - name: im_desc
+        data_type: varchar
+        description: "Product description supplied by the source."
+
+      - name: pack
+        data_type: integer
+        description: "Number of bottles in a standard case of the item."
+
+      - name: bottle_volume_ml
+        data_type: "number(12, 3)"
+        description: "Volume of one bottle in milliliters."
+
+      - name: state_bottle_cost
+        data_type: "number(18, 2)"
+        description: "Reported acquisition cost to the State of Iowa for one bottle, in USD."
+
+      - name: state_bottle_retail
+        data_type: "number(18, 2)"
+        description: "Reported price the purchasing store paid for one bottle, in USD."
+
+      - name: sales_bottles
+        data_type: integer
+        description: "Number of bottles purchased on the invoice line."
+
+      - name: sales_dollars
+        data_type: "number(18, 2)"
+        description: "Total wholesale sales amount reported for the invoice line, in USD."
+
+      - name: sales_liters
+        data_type: "number(18, 6)"
+        description: "Total product volume reported for the invoice line, in liters."
+
+      - name: sales_gallons
+        data_type: "number(18, 6)"
+        description: "Total product volume reported for the invoice line, in US gallons."
