@@ -2,25 +2,25 @@
     config(materialized='view')
 }}
 
-WITH raw_data AS (
-    SELECT 
-        json:invoice_id::varchar as invoice_id,
-        json:ordered_on::varchar::date as ordered_on,
-        json:item_no::varchar as item_no,
-        json:im_desc::varchar as item_description,
-        json:category_code::varchar as category_code,
-        json:category_name::varchar as category_name,
-        json:county_fips_code::varchar as county_fips_code,
-        json:county_name::varchar as county_name,
-        json:pack::number(38, 0) as pack,
-        json:bottle_volume_ml::number(38, 0) as bottle_volume_ml,
-        json:sales_bottles::number(38, 0) as sales_bottles,
-        json:state_bottle_cost::number(18, 2) as state_bottle_cost,
-        json:sales_dollars::number(18, 2) as sales_dollars,
-        json:sales_liters::number(18, 6) as sales_liters,
-        json:sales_gallons::number(18, 6) as sales_gallons,
-        current_timestamp() as loaded_at
+WITH RAW_DATA AS (
+    SELECT
+        JSON:invoice_id::VARCHAR AS INVOICE_ID,
+        JSON:ordered_on::VARCHAR::DATE AS ORDERED_ON,
+        JSON:item_no::VARCHAR AS ITEM_NO,
+        JSON:im_desc::VARCHAR AS ITEM_DESCRIPTION,
+        JSON:category_code::VARCHAR AS CATEGORY_CODE,
+        JSON:category_name::VARCHAR AS CATEGORY_NAME,
+        JSON:county_fips_code::VARCHAR AS COUNTY_FIPS_CODE,
+        JSON:county_name::VARCHAR AS COUNTY_NAME,
+        JSON:pack::NUMBER(38, 0) AS PACK,
+        JSON:bottle_volume_ml::NUMBER(38, 0) AS BOTTLE_VOLUME_ML,
+        JSON:sales_bottles::NUMBER(38, 0) AS SALES_BOTTLES,
+        JSON:state_bottle_cost::NUMBER(18, 2) AS STATE_BOTTLE_COST,
+        JSON:sales_dollars::NUMBER(18, 2) AS SALES_DOLLARS,
+        JSON:sales_liters::NUMBER(18, 6) AS SALES_LITERS,
+        JSON:sales_gallons::NUMBER(18, 6) AS SALES_GALLONS,
+        CURRENT_TIMESTAMP() AS LOADED_AT
     FROM {{ source('billing', 'IOWA_JSON_DATA') }}
 )
 
-SELECT * FROM raw_data
+SELECT * FROM RAW_DATA

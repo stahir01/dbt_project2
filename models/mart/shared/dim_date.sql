@@ -6,7 +6,7 @@
 {% set end_date = "to_date('2030-12-31')" %}
 
 
-WITH dates_raw AS (
+WITH DATES_RAW AS (
     {{
         dbt_utils.date_spine(
             datepart="day",
@@ -16,26 +16,28 @@ WITH dates_raw AS (
     }}
 ),
 
-days_info AS (
+DAYS_INFO AS (
     SELECT
-        date_day AS calendar_date,
-        to_number(to_char(date_day, 'YYYYMMDD')) AS date_key,
-        extract(YEAR FROM date_day) AS year,
-        extract(QUARTER FROM date_day) AS quarter,
-        extract(MONTH FROM date_day) AS month,
-        extract(DAY FROM date_day) AS day_of_month,
-        extract(WEEK FROM date_day) AS week_iso,
-        extract(DAYOFWEEK FROM date_day) AS day_of_week,
-        extract(DAYOFYEAR FROM date_day) AS day_of_year,
-        date_trunc('week', date_day) AS week_start_date,
-        date_trunc('month', date_day) AS month_start_date,
-        date_trunc('quarter', date_day) AS quarter_start_date,
-        date_trunc('year', date_day) AS year_start_date,
-        coalesce(extract(DAYOFWEEK FROM date_day) IN (1, 7),
-        FALSE) AS is_weekend
-    FROM dates_raw
+        DATE_DAY AS CALENDAR_DATE,
+        TO_NUMBER(TO_CHAR(DATE_DAY, 'YYYYMMDD')) AS DATE_KEY,
+        EXTRACT(YEAR FROM DATE_DAY) AS YEAR,
+        EXTRACT(QUARTER FROM DATE_DAY) AS QUARTER,
+        EXTRACT(MONTH FROM DATE_DAY) AS MONTH,
+        EXTRACT(DAY FROM DATE_DAY) AS DAY_OF_MONTH,
+        EXTRACT(WEEK FROM DATE_DAY) AS WEEK_ISO,
+        EXTRACT(DAYOFWEEK FROM DATE_DAY) AS DAY_OF_WEEK,
+        EXTRACT(DAYOFYEAR FROM DATE_DAY) AS DAY_OF_YEAR,
+        DATE_TRUNC('week', DATE_DAY) AS WEEK_START_DATE,
+        DATE_TRUNC('month', DATE_DAY) AS MONTH_START_DATE,
+        DATE_TRUNC('quarter', DATE_DAY) AS QUARTER_START_DATE,
+        DATE_TRUNC('year', DATE_DAY) AS YEAR_START_DATE,
+        COALESCE(
+            EXTRACT(DAYOFWEEK FROM DATE_DAY) IN (1, 7),
+            FALSE
+        ) AS IS_WEEKEND
+    FROM DATES_RAW
 )
 
 SELECT *
-FROM days_info
-ORDER BY date_key
+FROM DAYS_INFO
+ORDER BY DATE_KEY
