@@ -3,7 +3,7 @@ version: 2
 sources:
   - name: commerce
     database: &raw_database >-
-      {{ {'dev': 'DEV_RAW', 'staging': 'STG_RAW', 'prod': 'PRD_RAW'}[target.name] }}
+      {{ {'dev': 'DEV_RAW', 'stg': 'STG_RAW', 'prod': 'PRD_RAW'}[target.name] }}
     schema: COMMERCE
     tables: []
 

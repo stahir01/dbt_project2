@@ -20,7 +20,7 @@ models:
       +database: >- 
        {%- if target.name == 'dev' -%}
           DEV_TRANSFORMATION
-        {%- elif target.name == 'staging' -%}
+        {%- elif target.name == 'stg' -%}
           STG_TRANSFORMATION
         {%- elif target.name == 'prod' -%}
           PRD_TRANSFORMATION
@@ -28,15 +28,17 @@ models:
           DEV_TRANSFORMATION
         {%- endif -%}
       staging:
+        +schema: STAGING
         +materialized: view
       intermediate:
+        +schema: INTERMEDIATE
         +materialized: table
 
     mart:
       +database: >-
         {%- if target.name == 'dev' -%}
           DEV_MART
-        {%- elif target.name == 'staging' -%}
+        {%- elif target.name == 'stg' -%}
           STG_MART
         {%- elif target.name == 'prod' -%}
           PRD_MART
@@ -51,3 +53,6 @@ models:
         +schema: MARKETING
       operation:
         +schema: OPERATION
+      shared:
+        +schema: SHARED
+        +materialized: table
