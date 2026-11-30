@@ -18,7 +18,8 @@ WITH raw_data AS (
         json:state_bottle_cost::number(18, 2) as state_bottle_cost,
         json:sales_dollars::number(18, 2) as sales_dollars,
         json:sales_liters::number(18, 6) as sales_liters,
-        json:sales_gallons::number(18, 6) as sales_gallons
+        json:sales_gallons::number(18, 6) as sales_gallons,
+        current_timestamp() as loaded_at
     FROM {{ source('billing', 'IOWA_JSON_DATA') }}
 )
 

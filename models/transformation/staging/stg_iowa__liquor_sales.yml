@@ -100,3 +100,7 @@ models:
       - name: sales_gallons
         data_type: "number(18, 6)"
         description: "Total product volume reported for the invoice line, in US gallons."
+
+      - name: loaded_at
+        data_type: timestamp
+        description: "Timestamp when the record was loaded into the warehouse."
